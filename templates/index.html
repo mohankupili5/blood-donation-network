@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="home-hero">
+  <div class="container-fluid px-0">
+    <div class="row g-0 align-items-center">
+      <div class="col-lg-6 hero-content order-lg-2 d-flex align-items-center justify-content-end">
+        <h1 class="hero-title">DONATE BLOOD!!!!</h1>
+        <p class="hero-subtitle">If you're a blood donor,<br>you're a <span class="hero-highlight">HERO</span> to someone, somewhere.<br>who received your Gracious Gift of Life!!!</p>
+        <div class="mt-5">
+          <a href="{{ url_for('register') }}" class="btn btn-hero me-3">
+            <i class="bi bi-play-circle"></i> Get Started
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block hero-image-section order-lg-1">
+        <div class="hero-image-placeholder">
+          <i class="bi bi-bandage"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container mt-5">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">For donors</h5>
+          <p class="card-text">Create a profile with your blood group, city and phone number. Mark yourself available when you are ready to donate.</p>
+          <a href="{{ url_for('register') }}" class="btn btn-outline-danger btn-sm">Start as donor</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">For hospitals & families</h5>
+          <p class="card-text">Post urgent blood requests with required group, city and urgency level. All matching donors can see it immediately.</p>
+          <a href="{{ url_for('requests_page') }}" class="btn btn-outline-danger btn-sm">Post a request</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Live requests</h5>
+          <p class="card-text">Browse all active requests any time. Filter by blood group and city from the requests page.</p>
+          <a href="{{ url_for('requests_page') }}" class="btn btn-outline-danger btn-sm">View all requests</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-5 p-4 bg-white rounded shadow-sm">
+    <h5 class="mb-2">Ready to help?</h5>
+    <p class="mb-3">Create an account now and you will automatically see matching patients on your dashboard.</p>
+    <a href="{{ url_for('register') }}" class="btn btn-danger me-2">Register as donor</a>
+    <a href="{{ url_for('login') }}" class="btn btn-outline-secondary">Login</a>
+  </div>
+</div>
+
+{% endblock %}

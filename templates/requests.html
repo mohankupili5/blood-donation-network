@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="requests-wrapper">
+  <!-- Page header -->
+  <div class="requests-header mb-5">
+    <div class="container-fluid">
+      <h1 class="display-6 fw-bold">Blood Requests</h1>
+      <p class="text-muted">Post urgent blood requests or find donors in your area</p>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="container-fluid">
+    <div class="row g-4">
+      <!-- Create Request Form -->
+      <div class="col-lg-5">
+        <div class="request-form-card">
+          <div class="form-card-header">
+            <h2><i class="bi bi-exclamation-circle-fill"></i> Create Blood Request</h2>
+            <p class="text-muted small mb-0">Post an urgent blood request that will reach matching donors instantly</p>
+          </div>
+
+          <form method="post" class="request-form">
+            <div class="form-section">
+              <h6 class="form-section-title">Request Details</h6>
+              <div class="mb-3">
+                <label for="name" class="form-label">Patient / Hospital Name</label>
+                <input id="name" name="name" class="form-control form-control-lg" placeholder="e.g., Apollo Hospital" required>
+              </div>
+              <div class="mb-3">
+                <label for="contact" class="form-label">Contact (Phone / Email)</label>
+                <input id="contact" name="contact" class="form-control form-control-lg" placeholder="e.g., +91-9876543210" required>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h6 class="form-section-title">Blood Details</h6>
+              <div class="mb-3">
+                <label for="blood_group" class="form-label">Blood Group Required</label>
+                <select id="blood_group" name="blood_group" class="form-select form-select-lg" required>
+                  <option value="">Select blood group</option>
+                  <option>A+</option><option>A-</option>
+                  <option>B+</option><option>B-</option>
+                  <option>O+</option><option>O-</option>
+                  <option>AB+</option><option>AB-</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="city" class="form-label">City</label>
+                <input id="city" name="city" class="form-control form-control-lg" placeholder="e.g., Bangalore" required>
+              </div>
+              <div class="mb-3">
+                <label for="urgency" class="form-label">Urgency Level</label>
+                <select id="urgency" name="urgency" class="form-select form-select-lg">
+                  <option>Normal</option>
+                  <option>High</option>
+                  <option>Critical</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h6 class="form-section-title">Additional Info</h6>
+              <div class="mb-3">
+                <label for="message" class="form-label">Additional Message (Optional)</label>
+                <textarea id="message" name="message" class="form-control" rows="3" placeholder="Any additional details about the patient or donation..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-danger btn-lg w-100">
+              <i class="bi bi-plus-circle"></i> Post Request
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Active Requests List -->
+      <div class="col-lg-7">
+        <div class="requests-list-header mb-4">
+          <h2><i class="bi bi-list-check"></i> All Active Requests</h2>
+          <span class="badge bg-danger">{{ blood_requests|length }} Active</span>
+        </div>
+
+        {% if blood_requests %}
+          <div class="requests-list">
+            {% for r in blood_requests %}
+              <div class="request-item {% if r.urgency == 'Critical' %}critical{% elif r.urgency == 'High' %}high{% else %}normal{% endif %}">
+                <div class="request-item-header">
+                  <div class="request-item-title">
+                    <h5>{{ r.name }}</h5>
+                    <small class="text-muted">{{ r.city }}</small>
+                  </div>
+                  <div class="request-item-urgency">
+                    <span class="badge {% if r.urgency == 'Critical' %}bg-danger{% elif r.urgency == 'High' %}bg-warning text-dark{% else %}bg-secondary{% endif %}">
+                      {{ r.urgency }}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="request-item-body">
+                  <div class="request-item-details">
+                    <div class="detail-item">
+                      <i class="bi bi-droplet-fill text-danger"></i>
+                      <span><strong>{{ r.blood_group }}</strong></span>
+                    </div>
+                    <div class="detail-item">
+                      <i class="bi bi-telephone-fill text-success"></i>
+                      <span>{{ r.contact }}</span>
+                    </div>
+                  </div>
+
+                  {% if r.message %}
+                    <div class="request-item-message">
+                      {{ r.message }}
+                    </div>
+                  {% endif %}
+                </div>
+
+                <div class="request-item-footer">
+                  <a href="tel:{{ r.contact }}" class="btn btn-danger btn-sm">
+                    <i class="bi bi-telephone"></i> Call Donor
+                  </a>
+                  <a href="mailto:{{ r.contact }}" class="btn btn-outline-danger btn-sm">
+                    <i class="bi bi-envelope"></i> Email
+                  </a>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="empty-requests-state">
+            <div class="empty-icon">
+              <i class="bi bi-inbox"></i>
+            </div>
+            <h5>No Active Requests</h5>
+            <p class="text-muted">There are currently no blood requests. Create one above to get started!</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
